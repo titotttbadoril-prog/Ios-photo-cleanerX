@@ -1,0 +1,23 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project SwipeClean.xcodeproj -scheme SwipeClean -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/SwipeClean.app Payload/
+          zip -qr SwipeClean.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SwipeClean-ipa
+          path: SwipeClean.ipa
