@@ -40,10 +40,10 @@ struct CardView: View {
             .background(.ultraThinMaterial)
         }
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(alignment: .topLeading) { stamp("ОСТАВИТЬ", .green, -15).opacity(offset.width / 100) }
-        .overlay(alignment: .topTrailing) { stamp("УДАЛИТЬ", .red, 15).opacity(-offset.width / 100) }
+        .overlay(alignment: .topLeading) { stamp("ОСТАВИТЬ", .green, -15).opacity(max(0, min(1, Double(offset.width) / 100.0))) }
+        .overlay(alignment: .topTrailing) { stamp("УДАЛИТЬ", .red, 15).opacity(max(0, min(1, -Double(offset.width) / 100.0))) }
         .offset(offset)
-        .rotationEffect(.degrees(offset.width / 22))
+        .rotationEffect(.degrees(Double(offset.width) / 22.0))
         .onTapGesture {
             guard let player else { return }
             player.isMuted.toggle()
