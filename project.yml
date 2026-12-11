@@ -1,0 +1,26 @@
+name: SwipeClean
+options:
+  bundleIdPrefix: com.kere
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SwipeClean:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    scheme: {}
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: SwipeClean
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSPhotoLibraryUsageDescription: "Нужен доступ к галерее, чтобы просматривать и удалять фото и видео."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kere.swipeclean
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: "NO"
